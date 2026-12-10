@@ -6,3 +6,4 @@ test-results/
 playwright-report/
 reports/results/
 reports/evidence/
+.DS_Store
