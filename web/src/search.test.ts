@@ -90,4 +90,11 @@ describe("matchesSearch (D26: the server's search rules)", () => {
     expect(matchesSearch(bm("Résumé", url, ["Résumé"]), "e")).toBe(false);
     expect(matchesSearch(bm("Résumé", url), "é")).toBe(true);
   });
+
+  it("F1 / D21: matches query against the URL fragment (full stored URL, including `#`)", () => {
+    const doc = bm("Docs", "https://example.com/docs#install");
+    expect(matchesSearch(doc, "install")).toBe(true);
+    expect(matchesSearch(doc, "#install")).toBe(true);
+    expect(matchesSearch(doc, "docs#")).toBe(true);
+  });
 });
